@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>20 дней без шмали</title>
+<meta name="description" content="Дневник отказа от каннабиса на 20 дней: план на каждый день, пять минут при тяге, аптечка по симптомам и досье с исследованиями.">
+<meta property="og:title" content="20 дней без шмали">
+<meta property="og:description" content="Дневник, который ведёт через отмену. Ник, пароль, никакой почты.">
+<meta name="theme-color" content="#0e1b45">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div id="app">
+<header id="hero">
+  <i id="disc"></i>
+  <svg id="pic" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <svg id="flag" viewBox="0 0 26 36" aria-hidden="true"><path d="M3 36V2" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M4 3l20 7-20 8z" fill="#ff6a52"/></svg>
+  <div class="bar"><span id="name">Дневник отказа</span>
+    <button id="who" data-act="who">Войти</button></div>
+  <div class="ttl"><h1 id="h1">20 дней без шмали</h1><p id="sub">Дневник, который ведёт через отмену. Пик на 2–6-й день, дальше вниз.</p></div>
+</header>
+<nav id="strip" aria-label="Дни программы" hidden></nav>
+<main id="main">
+  <section id="v-start">
+    <div class="band">
+      <button class="btn wide" id="go" data-act="wiz">Создать дневник</button>
+      <button class="btn ghost wide" id="go2" data-act="login">Войти по нику</button>
+      <button class="btn ghost wide" data-act="browse">Посмотреть дни без ника</button>
+      <ul class="how">
+        <li><h3>Каждый день</h3>Три коротких шага, одно задание и отметка вечером. Минут десять в сумме.</li>
+        <li><h3>Накрыло</h3>Вкладка «Тяга»: пять минут дыхания, твой план и твои причины.</li>
+        <li><h3>Тело бунтует</h3>Вкладка «Аптечка»: что делать с бессонницей, потом, злостью и тошнотой.</li>
+        <li><h3>Откуда всё это</h3>Вкладка «Досье»: что подтвердили исследования, что нет и какие у тебя шансы.</li>
+      </ul>
+      <p class="mut">Это самопомощь. Врача дневник не заменяет.</p>
+    </div>
+  </section>
+  <section id="v-wiz" hidden></section>
+  <section id="v-day" hidden></section>
+  <section id="v-kit" hidden></section>
+  <section id="v-sos" hidden></section>
+  <section id="v-prog" hidden></section>
+  <section id="v-file" hidden></section>
+</main>
+<nav id="tabs" aria-label="Разделы">
+  <button data-tab="day"><svg viewBox="0 0 24 24"><path d="M2 20L9 6l4 7 2.5-4L22 20z"/></svg>День</button>
+  <button data-tab="kit"><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3zM9 8V4h6v4M12 11v6M9 14h6"/></svg>Аптечка</button>
+  <button data-tab="sos" class="big"><span><svg viewBox="0 0 24 24"><path d="M2 16c3.5 0 4-9 8-9s4 9 7 9 3-3 5-3"/></svg></span>Тяга</button>
+  <button data-tab="prog"><svg viewBox="0 0 24 24"><path d="M4 4v16h17M8 15l4-5 3 3 5-7"/></svg>Прогресс</button>
+  <button data-tab="file"><svg viewBox="0 0 24 24"><path d="M3 5h6l2 3h10v12H3z"/></svg>Досье</button>
+</nav>
+</div>
+
+<dialog id="run" class="deep" aria-label="Пять минут"><div class="dl">
+  <div class="dh"><span id="left">5:00</span><button class="btn ghost" data-act="run-close">Закрыть</button></div>
+  <div style="display:grid;justify-items:center;gap:14px"><div id="ball"></div><div id="cue" aria-live="off"></div></div>
+  <svg id="wave" viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <p id="tip"></p>
+  <button class="btn" data-act="run-done">Уже отпустило</button>
+</div></dialog>
+<dialog id="after" aria-label="После волны"><div class="dl" id="after-in"></div></dialog>
+<dialog id="slip" aria-label="Был срыв"><div class="dl" id="slip-in"></div></dialog>
+<dialog id="sure" aria-label="Стереть записи"><div class="dl"><h2>Стереть все записи?</h2><p>Настройки, отметки и ответы удалятся безвозвратно, ник останется. Если хочешь просто сдвинуть старт, измени дату в настройках.</p><button class="btn hot wide" data-act="wipe">Стереть и начать заново</button><button class="btn ghost wide" data-act="close">Оставить</button></div></dialog>
+<dialog id="drop" aria-label="Удалить ник"><div class="dl"><h2>Удалить ник и все записи?</h2><p>Вернуть их не получится: копии с ключом нет ни у кого. Ник освободится, и его сможет занять кто-то другой.</p><button class="btn hot wide" data-act="drop">Удалить навсегда</button><button class="btn ghost wide" data-act="close">Оставить</button></div></dialog>
+<dialog id="auth" aria-labelledby="auth-h"><form class="dl" id="auth-form" method="post" action="/" novalidate>
+  <div class="dh"><h2 id="auth-h">Новый дневник</h2><button type="button" class="btn ghost" data-act="close">Закрыть</button></div>
+  <label class="fld" for="nick"><span>Ник</span><input type="text" id="nick" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20"></label>
+  <div class="fld"><label for="pass"><b>Пароль</b></label><div class="pass"><input type="password" id="pass" name="password" autocomplete="new-password" maxlength="200" aria-describedby="auth-note"><button type="button" class="btn ghost" data-act="eye" aria-pressed="false">Показать</button></div></div>
+  <p class="err" id="auth-err" role="alert"></p>
+  <button class="btn wide" id="auth-go">Создать дневник</button>
+  <button type="button" class="btn ghost wide" id="auth-swap" data-act="swap">У меня уже есть ник</button>
+  <p class="mut" id="auth-note"></p>
+</form></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,5 @@
+node_modules/
+public/fonts/
+.vercel/
+.env*
+.DS_Store
