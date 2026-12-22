@@ -44,6 +44,6 @@ npm test
 3. Neon, Data API: внешний провайдер, JWKS `https://oidc.vercel.com/<команда>/.well-known/jwks`, audience `https://vercel.com/<команда>`, схема `api`, поле роли `$.project_id`.
 4. Выполнить `db/role.sql`, заменив `prj_XXXX` на id проекта Vercel.
 5. Vercel, Environment Variables: `DATA_API_URL` = адрес Data API (это не секрет).
-6. Проверить: `/api/health` отвечает `{"db":"ok"}`.
+6. Проверить: `/api/health` отвечает `"ok": true`.
 
 Каждый push в `main` выкладывается сам.

@@ -13,7 +13,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}#hero :focus-visible,#strip :focus-visible{outline-color:currentColor}
 
 [hidden]{display:none!important}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto}.nb{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .band{padding:28px max(5vw,18px);display:grid;gap:14px;align-content:start}

@@ -41,8 +41,10 @@ const call = async (name, method, { body, cookie, from = '10.0.0.1', headers = {
 };
 const cookieOf = r => r.set.split(';')[0];
 
-test('сайт видит базу', async () => {
-  assert.deepEqual((await call('health', 'GET')).body, { db: 'ok' });
+test('сайт видит базу и все функции, проверка ничего не создаёт', async () => {
+  const r = await call('health', 'GET');
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(sql(base, 'select (select count(*) from app.users) + (select count(*) from app.sessions)'), '0');
 });
 
 test('регистрация: cookie закрыта от скриптов, пароля в базе нет', async () => {

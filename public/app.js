@@ -268,7 +268,7 @@ function draw(){
   const d=data(V.day);
   $('#name').textContent=start?'Дневник отказа':'20 дней без шмали';
   $('#h1').textContent=start?'20 дней без шмали':wiz?'Настройка':dayv?'День '+V.day:HEAD[V.tab][0];
-  $('#sub').innerHTML=start?'Дневник, который ведёт через отмену. Пик на 2–6-й день, дальше вниз.':wiz?'Пять шагов, потом всё можно изменить':dayv?`<b>${d.n}.</b> ${d.s}`:HEAD[V.tab][1];
+  $('#sub').innerHTML=start?'Дневник, который ведёт через отмену. Пик на <span class="nb">2–6-й</span> день, дальше вниз.':wiz?'Пять шагов, потом всё можно изменить':dayv?`<b>${d.n}.</b> ${d.s}`:HEAD[V.tab][1];
   paint(dayv?V.day:start?3:t,start?0:t,dayv?V.day:start?-1:t);
   if(dayv){strip();vDay()}if(wiz)vWiz();
   ({kit:vKit,sos:vSos,prog:vProg,file:vFile}[V.tab]||(()=>{}))();
